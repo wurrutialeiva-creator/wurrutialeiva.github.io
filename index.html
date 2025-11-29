@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia de Funciones Excel | Domina las 100 más usadas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-logo">
+                <i class="fa-solid fa-file-excel"></i>
+            </div>
+            <h1 class="welcome-title">Expand Excel</h1>
+            <p class="welcome-subtitle">Domina las 100 funciones más poderosas</p>
+            <button id="startCourseBtn" class="start-btn">Iniciar Curso</button>
+        </div>
+    </div>
+
+    <div class="app-container hidden-app" id="appContainer">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <i class="fa-solid fa-file-excel logo-icon"></i>
+                    <h1>Academia Excel</h1>
+                </div>
+                <div class="header-controls">
+                    <div class="progress-container" title="Tu progreso de aprendizaje">
+                        <span class="progress-label">Progreso:</span>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="globalProgressBar"></div>
+                        </div>
+                        <span id="progressText">0/100</span>
+                    </div>
+                    <button id="themeToggle" class="icon-btn" title="Cambiar tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button id="favoritesToggle" class="icon-btn" title="Ver Favoritos">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-section">
+                <h2>Domina las 100 funciones más poderosas</h2>
+                <p>Tu guía interactiva para convertirte en un experto en Excel</p>
+
+                <div class="search-container">
+                    <i class="fa-solid fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar función (ej: BUSCARV, SUMA)...">
+                </div>
+
+                <div class="categories-wrapper">
+                    <button class="category-pill active" data-category="all">Todas</button>
+                    <button class="category-pill" data-category="Matemáticas">
+                        <i class="fa-solid fa-calculator"></i> Matemáticas
+                    </button>
+                    <button class="category-pill" data-category="Lógicas">
+                        <i class="fa-solid fa-brain"></i> Lógicas
+                    </button>
+                    <button class="category-pill" data-category="Texto">
+                        <i class="fa-solid fa-font"></i> Texto
+                    </button>
+                    <button class="category-pill" data-category="Fecha y Hora">
+                        <i class="fa-regular fa-calendar"></i> Fecha
+                    </button>
+                    <button class="category-pill" data-category="Búsqueda">
+                        <i class="fa-solid fa-magnifying-glass-location"></i> Búsqueda
+                    </button>
+                    <button class="category-pill" data-category="Estadísticas">
+                        <i class="fa-solid fa-chart-simple"></i> Estadísticas
+                    </button>
+                    <button class="category-pill" data-category="Financieras">
+                        <i class="fa-solid fa-coins"></i> Financieras
+                    </button>
+                    <button class="category-pill" data-category="Otras">
+                        <i class="fa-solid fa-ellipsis"></i> Otras
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-grid">
+            <div class="stats-bar">
+                <span id="resultCount">Mostrando 100 funciones</span>
+                <div class="sort-controls">
+                    <select id="sortSelect">
+                        <option value="popularity">Más Populares</option>
+                        <option value="az">A-Z</option>
+                        <option value="za">Z-A</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="functionsGrid" class="functions-grid">
+                <!-- Cards will be injected here by JS -->
+            </div>
+
+            <div id="noResults" class="no-results hidden">
+                <i class="fa-regular fa-face-sad-tear"></i>
+                <h3>No encontramos funciones con ese nombre</h3>
+                <p>Intenta con otra categoría o término de búsqueda</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>&copy; 2025 Academia de Funciones Excel. Creado con fines educativos.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Function Details -->
+    <div id="functionModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-category-badge" id="modalCategory">Matemáticas</span>
+                    <h2 id="modalTitle">SUMA</h2>
+                    <button class="favorite-btn-large" id="modalFavoriteBtn">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <p class="modal-description" id="modalDescription">Suma todos los números en un rango de celdas.</p>
+            </div>
+
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="learn">
+                    <i class="fa-solid fa-book-open"></i> Aprender
+                </button>
+                <button class="tab-btn" data-tab="practice">
+                    <i class="fa-solid fa-keyboard"></i> Práctica
+                </button>
+                <button class="tab-btn" data-tab="quiz">
+                    <i class="fa-solid fa-clipboard-question"></i> Quiz
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Tab: Learn -->
+                <div id="tab-learn" class="tab-content active">
+                    <div class="info-block">
+                        <h3><i class="fa-solid fa-code"></i> Sintaxis</h3>
+                        <div class="code-block" id="modalSyntax">=SUMA(número1, [número2], ...)</div>
+                        <div id="modalArgs" class="args-list"></div>
+                    </div>
+
+                    <div class="info-block">
+                        <h3><i class="fa-solid fa-lightbulb"></i> Ejemplo</h3>
+                        <div class="example-card">
+                            <div class="example-data" id="modalExampleData"></div>
+                            <div class="example-formula" id="modalExampleFormula"></div>
+                            <div class="example-result">Resultado: <span id="modalExampleResult"></span></div>
+                        </div>
+                    </div>
+
+                    <div class="info-block">
+                        <h3><i class="fa-solid fa-star"></i> Tips</h3>
+                        <p id="modalTips"></p>
+                    </div>
+                </div>
+
+                <!-- Tab: Practice -->
+                <div id="tab-practice" class="tab-content">
+                    <div class="exercises-container" id="exercisesList">
+                        <!-- Exercises injected here -->
+                    </div>
+                </div>
+
+                <!-- Tab: Quiz -->
+                <div id="tab-quiz" class="tab-content">
+                    <div class="quiz-container">
+                        <div class="quiz-header">
+                            <span>Pregunta <span id="currentQuestionNum">1</span>/5</span>
+                            <span class="score-badge">Puntos: <span id="currentScore">0</span></span>
+                        </div>
+                        <div id="quizQuestionContainer" class="quiz-question-area">
+                            <!-- Question injected here -->
+                        </div>
+                        <div id="quizResults" class="quiz-results hidden">
+                            <h3>¡Quiz Completado!</h3>
+                            <div class="final-score" id="finalScoreDisplay"></div>
+                            <button class="retry-btn" id="retryQuizBtn">Intentar de nuevo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
